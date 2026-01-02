@@ -1,0 +1,32 @@
+-- INFINITE YIELD BUTTON
+local iyLoaded = false
+
+local iyBtn = Instance.new("TextButton", main)
+iyBtn.Position = UDim2.new(0,20,0,200)
+iyBtn.Size = UDim2.new(0,240,0,34)
+iyBtn.Text = "Infinite Yield (LOAD)"
+iyBtn.Font = Enum.Font.GothamBold
+iyBtn.TextSize = 14
+iyBtn.TextColor3 = Color3.new(1,1,1)
+iyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+Instance.new("UICorner", iyBtn)
+
+iyBtn.MouseButton1Click:Connect(function()
+    if iyLoaded then
+        iyBtn.Text = "Infinite Yield (LOADED)"
+        return
+    end
+
+    iyLoaded = true
+    iyBtn.Text = "Loading Infinite Yield..."
+    iyBtn.BackgroundColor3 = Color3.fromRGB(0,150,0)
+
+    task.spawn(function()
+        pcall(function()
+            loadstring(game:HttpGet(
+                "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"
+            ))()
+        end)
+        iyBtn.Text = "Infinite Yield (LOADED)"
+    end)
+end)
